@@ -166,7 +166,7 @@ export default function Home() {
         </div>
       </nav>
 
-      <section id="home" className="hero">
+      <section id="home" className="hero motion-fade motion-hero">
         <div className="hero-copy">
           <div className="eyebrow"><span className="eyebrow-dot" />ขนส่งหิน–ทรายสำหรับงานจริงหน้างาน</div>
           <h1>
@@ -187,15 +187,18 @@ export default function Home() {
         </div>
 
         <div className="hero-visual clean-hero-visual">
-          <div className="upload-hero-card">
+          <div className="upload-hero-card hero-float-card">
             <div className="upload-glow" />
+            <div className="hero-orbit hero-orbit-one" />
+            <div className="hero-orbit hero-orbit-two" />
+            <div className="hero-ground-glow" />
             <div className="upload-card-top"><span>HERO IMAGE</span><b>อัปโหลดเองได้</b></div>
             <ImageBox large src="/truck1.png" alt="ภาพหลักรถบรรทุกสมัยนิยม ขนส่ง" />
           </div>
         </div>
       </section>
 
-      <section id="services" className="section">
+      <section id="services" className="section motion-fade">
         <div className="section-head">
           <div><div className="kicker">OUR SERVICES</div><h2>บริการของเรา</h2></div>
           <p className="section-desc">บริการหลักของบริษัทออกแบบมาเพื่อรองรับงานหน้างานจริง ตั้งแต่วัสดุ รถขนส่ง การประสานงาน ไปจนถึงการติดตามสถานะ เพื่อให้ลูกค้าทำงานต่อได้อย่างมั่นใจ</p>
@@ -210,7 +213,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="section">
+      <section id="about" className="section motion-fade">
         <div className="section-head">
           <div><div className="kicker">ABOUT US</div><h2>เกี่ยวกับเรา</h2></div>
           <p className="section-desc">สมัยนิยม ขนส่ง คือผู้ให้บริการขนส่งหิน–ทรายที่เข้าใจงานก่อสร้างจริง เน้นรถพร้อม ทีมพร้อม และข้อมูลชัดเจน เพื่อให้ลูกค้าคุมต้นทุน เวลา และความต่อเนื่องของงานได้ดีขึ้น</p>
@@ -230,7 +233,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="owner" className="section owner-section">
+      <section id="owner" className="section owner-section motion-fade">
         <div className="section-head">
           <div><div className="kicker">OWNER</div><h2>เจ้าของธุรกิจ</h2></div>
           <p className="section-desc">พื้นที่สำหรับเล่าแนวคิด วิสัยทัศน์ และมาตรฐานการทำงานของผู้บริหารสมัยนิยม ขนส่ง</p>
@@ -254,7 +257,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="history" className="section history-section">
+      <section id="history" className="section history-section motion-fade">
         <div className="section-head">
           <div><div className="kicker">HISTORY</div><h2>ความเป็นมา</h2></div>
           <p className="section-desc">จากธุรกิจขนส่งหน้างานจริง สู่ระบบขนส่งที่มีรถ ทีมงาน GPS และอู่ซ่อมบำรุงรองรับงานอย่างต่อเนื่อง</p>
@@ -280,7 +283,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="fleet" className="section premium-fleet">
+      <section id="fleet" className="section premium-fleet motion-fade">
         <div className="premium-fleet-head compact-head">
           <div>
             <div className="kicker">VEHICLE TYPES</div>
@@ -309,7 +312,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="partners" className="section partner-section">
+      <section id="partners" className="section partner-section motion-fade">
         <div className="section-head section-head-simple">
           <div><div className="kicker">PARTNERS</div><h2>พาร์ทเนอร์ที่เคยร่วมงาน</h2></div>
         </div>
@@ -322,7 +325,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="gallery" className="section gallery-section">
+      <section id="gallery" className="section gallery-section motion-fade">
         <div className="section-head">
           <div><div className="kicker">GALLERY</div><h2>แกลลอรี่ผลงาน</h2></div>
           <p className="section-desc">ภาพหลัก 1 ช่องอัตราส่วน 1:2 และภาพย่อย 3 ช่องสี่เหลี่ยมจัตุรัส พร้อมคำอธิบายใต้ภาพ</p>
