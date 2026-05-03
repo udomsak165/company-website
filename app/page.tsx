@@ -141,7 +141,7 @@ export default function Home() {
 
           window.setTimeout(() => {
             setHeadlightOn(false);
-          }, 850);
+          }, 760);
 
           observer.disconnect();
         }
