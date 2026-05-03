@@ -43,24 +43,27 @@ const services = [
 const vehicleTypes = [
   {
     image: "/truck2.png",
-    label: "TRUCK 1",
-    title: "รถตัวแม่",
-    desc: "รถหลักสำหรับงานหนัก งานขนส่งหิน–ทราย และงานโครงการที่ต้องการความพร้อมสูง",
+    label: "TRAILER",
+    title: "รถเทรลเลอร์",
+    desc: "รองรับงานโครงการขนาดใหญ่ งานขนส่งระยะไกล และงานที่ต้องใช้ปริมาณวัสดุสูง เหมาะสำหรับลูกค้าที่ต้องการความต่อเนื่อง ความคุ้มค่า และการควบคุมรอบงานที่แม่นยำ",
     upload: "truck2.png",
+    points: ["งานโครงการขนาดใหญ่", "รองรับปริมาณงานสูง", "เหมาะกับงานต่อเนื่อง"],
   },
   {
     image: "/truck3.png",
-    label: "TRUCK 2",
-    title: "รถตัวลูก",
-    desc: "รถสำหรับเสริมรอบงาน ช่วยให้งานต่อเนื่อง คุมเที่ยวได้ดี และรองรับงานประจำรายวัน",
+    label: "TRAILER SET",
+    title: "รถพ่วง",
+    desc: "เหมาะสำหรับงานขนส่งวัสดุก่อสร้างทั่วไป งานไซต์งาน และงานที่ต้องการความคล่องตัวสูง สามารถวางแผนรอบรถและปรับจำนวนเที่ยวให้เหมาะกับหน้างานได้ดี",
     upload: "truck3.png",
+    points: ["คล่องตัวหน้างาน", "วิ่งงานต่อเนื่อง", "ปรับรอบรถได้"],
   },
   {
     image: "/truck4.png",
-    label: "TRUCK 3",
-    title: "รถงานโครงการ",
-    desc: "รถสำหรับงานไซต์ งานก่อสร้าง และงานที่ต้องวางแผนรอบรถล่วงหน้าเป็นระบบ",
+    label: "SINGLE TRUCK",
+    title: "รถตอนเดียว",
+    desc: "เหมาะสำหรับพื้นที่จำกัด งานภายในไซต์ งานส่งวัสดุเฉพาะจุด และงานที่ต้องการความยืดหยุ่นในการเข้าถึงหน้างาน ลดข้อจำกัดด้านพื้นที่และช่วยให้งานเดินต่อได้เร็วขึ้น",
     upload: "truck4.png",
+    points: ["เหมาะกับพื้นที่จำกัด", "เข้าหน้างานง่าย", "ยืดหยุ่นสูง"],
   },
 ];
 
@@ -281,19 +284,26 @@ export default function Home() {
         <div className="premium-fleet-head compact-head">
           <div>
             <div className="kicker">VEHICLE TYPES</div>
-            <h2>ประเภทรถของเรา</h2>
-            <p>แบ่งเป็น 3 ประเภทรถ พร้อมช่องอัปโหลดรูปและพื้นที่คำอธิบาย เพื่อให้ลูกค้าเข้าใจว่ารถแต่ละแบบเหมาะกับงานแบบไหน</p>
+            <h2>ประเภทรถที่รองรับงานจริง</h2>
+            <p>เลือกรถให้เหมาะกับลักษณะงาน ลดเวลารอหน้างาน คุมรอบขนส่งได้ดีขึ้น และช่วยให้ลูกค้าวางแผนงานได้มั่นใจมากกว่าเดิม</p>
           </div>
           <a className="btn btn-primary" href="#quote">ขอใบเสนอราคา</a>
         </div>
 
         <div className="vehicle-type-grid">
           {vehicleTypes.map((item) => (
-            <article className="vehicle-type-card" key={item.title}>
+            <article className="vehicle-type-card vehicle-type-card-pro" key={item.title}>
               <div className="vehicle-label">{item.label}</div>
               <ImageBox src={item.image} alt={item.title} />
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
+              <div className="vehicle-content">
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+                <div className="vehicle-points">
+                  {item.points.map((point) => (
+                    <span key={point}>✓ {point}</span>
+                  ))}
+                </div>
+              </div>
             </article>
           ))}
         </div>
