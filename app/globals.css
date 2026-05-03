@@ -2172,15 +2172,123 @@ textarea.input { min-height: 120px; resize: vertical; }
   }
 }
 
+
 /* =========================================================
-   IMAGE LIVE FINAL — show uploaded PNG files from /public
+   SAMAINIYOM FINAL PRO UI — ตัวจบ
    ========================================================= */
 
+/* ---------- Global polish ---------- */
+:root {
+  --deep-blue: #071f6d;
+  --brand-blue: #191970;
+  --bright-blue: #1e90ff;
+  --soft-blue: #eef4ff;
+  --green: #00c853;
+}
+
+.page {
+  background:
+    radial-gradient(circle at 92% 5%, rgba(30,144,255,0.18), transparent 28%),
+    radial-gradient(circle at 8% 18%, rgba(65,105,225,0.12), transparent 26%),
+    linear-gradient(180deg, #ffffff 0%, #f5f8ff 45%, #ffffff 100%) !important;
+}
+
+/* ---------- Navbar: คงพื้นน้ำเงิน ตัวหนังสือชัด ---------- */
+.nav,
+.nav.nav-home,
+.nav.nav-scrolled {
+  background: linear-gradient(135deg, #15116f 0%, #4169e1 58%, #1e90ff 100%) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.18) !important;
+  box-shadow: 0 18px 46px rgba(25,25,112,0.18) !important;
+}
+
+.nav-inner {
+  min-height: 84px !important;
+}
+
+.logo-wrap {
+  min-width: 0 !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+
+.logo-text,
+.logo-text span {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-width: none !important;
+}
+
+.logo-text {
+  font-size: clamp(16px, 1.45vw, 21px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.45px !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.18);
+}
+
+.logo-text span {
+  font-size: 12px !important;
+  margin-top: 5px !important;
+  color: rgba(255,255,255,0.82) !important;
+}
+
+.nav-links a {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 900 !important;
+}
+
+.nav-links a:not(.nav-line-quote):hover {
+  color: #ffffff !important;
+  background: rgba(255,255,255,0.16) !important;
+  opacity: 1 !important;
+}
+
+.nav-line-quote,
+.nav-links a.nav-line-quote {
+  background: #ffffff !important;
+  color: #191970 !important;
+  border-radius: 16px !important;
+  padding: 11px 18px !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.16) !important;
+}
+
+.nav-line-quote:hover,
+.nav-links a.nav-line-quote:hover {
+  color: #191970 !important;
+  background: #ffffff !important;
+}
+
+/* ---------- Hero: โปรขึ้น ---------- */
+.eyebrow-dot {
+  background: var(--green) !important;
+  box-shadow: 0 0 0 6px rgba(0,200,83,0.18) !important;
+}
+
+.hero h1 {
+  letter-spacing: -1.8px !important;
+}
+
+.hero-desc {
+  color: #263150 !important;
+  font-weight: 500 !important;
+}
+
+.upload-hero-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f1f6ff 100%) !important;
+  box-shadow: 0 40px 105px rgba(25,25,112,0.18) !important;
+}
+
+/* ---------- Live image base ---------- */
 .image-live-wrap {
   padding: 0 !important;
   border: 0 !important;
   overflow: hidden !important;
-  background: #eef3ff !important;
+  background: #ffffff !important;
 }
 
 .image-live {
@@ -2188,16 +2296,29 @@ textarea.input { min-height: 120px; resize: vertical; }
   height: 100% !important;
   min-height: inherit !important;
   display: block !important;
-  object-fit: cover !important;
   object-position: center !important;
   border-radius: inherit !important;
+  background: #ffffff !important;
 }
 
+/* Hero image */
 .upload-hero-card .image-live-wrap {
   height: 100% !important;
   min-height: 390px !important;
   border-radius: 30px !important;
   box-shadow: 0 22px 55px rgba(25,25,112,0.12) !important;
+}
+
+.upload-hero-card .image-live {
+  object-fit: cover !important;
+  border-radius: 30px !important;
+}
+
+/* ---------- Owner: รูปไม่บี้ + สัดส่วน 1:1.25 ---------- */
+.owner-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(25,25,112,0.10) !important;
+  box-shadow: 0 28px 80px rgba(25,25,112,0.10) !important;
 }
 
 .owner-photo-slot,
@@ -2208,7 +2329,12 @@ textarea.input { min-height: 120px; resize: vertical; }
   height: auto !important;
   border-radius: 30px !important;
   overflow: hidden !important;
-  background: #eef3ff !important;
+  background: #ffffff !important;
+  border: 2px dashed rgba(65,105,225,0.36) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 18px !important;
 }
 
 .owner-photo-slot img,
@@ -2216,32 +2342,273 @@ textarea.input { min-height: 120px; resize: vertical; }
   width: 100% !important;
   height: 100% !important;
   display: block !important;
-  object-fit: cover !important;
+  object-fit: contain !important;
   object-position: center !important;
+  border-radius: 22px !important;
+  background: #ffffff !important;
 }
 
+.owner-name {
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.2;
+  font-weight: 900;
+  color: #191970;
+  margin: 14px 0 4px;
+  letter-spacing: -0.4px;
+}
+
+.owner-role {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(65,105,225,0.10);
+  color: #4169e1;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+/* ---------- Services: คมขึ้น พร้อมขาย ---------- */
+.service-card-clean {
+  background:
+    radial-gradient(circle at top right, rgba(30,144,255,0.12), transparent 44%),
+    linear-gradient(180deg, rgba(255,255,255,0.99), rgba(243,247,255,0.99)) !important;
+  border: 1px solid rgba(65,105,225,0.24) !important;
+  box-shadow: 0 22px 54px rgba(25,25,112,0.10) !important;
+}
+
+.service-card-clean h3 {
+  font-size: 21px !important;
+  line-height: 1.25 !important;
+}
+
+.service-card-clean p {
+  font-size: 14.5px !important;
+  line-height: 1.78 !important;
+  color: #35415f !important;
+}
+
+/* ---------- Vehicle cards: พื้นหลังรูปสีขาว + รูปไม่บี้ ---------- */
+.vehicle-type-card {
+  border-radius: 30px !important;
+  box-shadow: 0 26px 70px rgba(25,25,112,0.10) !important;
+}
+
+.vehicle-type-card .image-live-wrap {
+  background: #ffffff !important;
+  border-radius: 22px !important;
+  min-height: 210px !important;
+  height: 210px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+  box-shadow: inset 0 0 0 1px rgba(65,105,225,0.10) !important;
+}
+
+.vehicle-type-card .image-live {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 16px !important;
+  background: #ffffff !important;
+}
+
+/* ---------- Partners: โลโก้เท่ากันทุกช่อง ---------- */
+.partner-logo-grid {
+  align-items: center !important;
+  max-width: 790px !important;
+}
+
+.partner-logo-card {
+  aspect-ratio: 1 / 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 12px !important;
+  background: #ffffff !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(65,105,225,0.18) !important;
+  box-shadow: 0 18px 46px rgba(25,25,112,0.08) !important;
+}
+
+.partner-image-slot,
 .partner-image-live {
-  background-size: contain !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 16px !important;
+  background-color: #ffffff !important;
+  background-size: 70% 70% !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
-  border-style: solid !important;
+  border: 1px solid rgba(65,105,225,0.22) !important;
+  display: block !important;
 }
 
+.partner-image-live span {
+  display: none !important;
+}
+
+/* ---------- Gallery ---------- */
 .gallery-image-live {
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
   border-style: solid !important;
+  background-color: #ffffff !important;
 }
 
-.partner-image-live span,
 .gallery-image-live span {
   display: none !important;
 }
 
+.gallery-feature-card,
+.gallery-small-card {
+  box-shadow: 0 22px 58px rgba(25,25,112,0.09) !important;
+}
+
+/* ---------- Scroll top ---------- */
+.scroll-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #191970, #1e90ff);
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 900;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 18px 44px rgba(25,25,112,0.34);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scroll-top:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 58px rgba(25,25,112,0.44);
+}
+
+/* ---------- Mobile menu ---------- */
 @media (max-width: 980px) {
+  .nav-inner {
+    position: relative !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  .logo-wrap {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 58px) !important;
+  }
+
+  .logo-frame {
+    width: 56px !important;
+    height: 56px !important;
+    flex: 0 0 56px !important;
+  }
+
+  .logo-text {
+    max-width: calc(100vw - 150px) !important;
+    font-size: clamp(13px, 3.35vw, 16px) !important;
+    line-height: 1.08 !important;
+  }
+
+  .logo-text span {
+    font-size: clamp(10px, 2.45vw, 12px) !important;
+    line-height: 1.25 !important;
+  }
+
+  .hamburger {
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    height: 42px !important;
+    margin-left: 0 !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,0.14) !important;
+    border: 1px solid rgba(255,255,255,0.24) !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .hamburger span {
+    background: #ffffff !important;
+  }
+
+  .nav-links.open {
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    left: auto !important;
+    width: min(360px, calc(100vw - 32px)) !important;
+    max-height: calc(100vh - 120px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    border-radius: 24px !important;
+    padding: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    background: rgba(255,255,255,0.98) !important;
+    border: 1px solid rgba(65,105,225,0.18) !important;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 28px 80px rgba(25,25,112,0.24) !important;
+  }
+
+  .nav-links.open a:not(.nav-line-quote) {
+    color: #191970 !important;
+    background: rgba(65,105,225,0.08) !important;
+    border: 1px solid rgba(65,105,225,0.16) !important;
+  }
+
+  .nav-links.open a:not(.nav-line-quote):hover {
+    color: #000000 !important;
+    background: rgba(65,105,225,0.16) !important;
+  }
+
+  .nav-links.open a.nav-line-quote,
+  .nav-links.open .nav-line-quote {
+    background: linear-gradient(135deg, #0b2a88, #1e90ff) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+  }
+
+  .vehicle-type-card .image-live-wrap {
+    height: 190px !important;
+    min-height: 190px !important;
+  }
+
   .upload-hero-card .image-live-wrap {
     min-height: 300px !important;
+  }
+
+  .partner-image-slot,
+  .partner-image-live {
+    background-size: 68% 68% !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .logo-frame {
+    width: 50px !important;
+    height: 50px !important;
+    flex-basis: 50px !important;
+  }
+
+  .logo-text {
+    max-width: calc(100vw - 132px) !important;
+    font-size: 12px !important;
+    letter-spacing: -0.45px !important;
+  }
+
+  .logo-text span {
+    font-size: 9px !important;
   }
 }
 
