@@ -154,7 +154,6 @@ export default function Home() {
             <a href="#services" onClick={() => setMenuOpen(false)}>บริการ</a>
             <a href="#about" onClick={() => setMenuOpen(false)}>เกี่ยวกับเรา</a>
             <a href="#owner" onClick={() => setMenuOpen(false)}>เจ้าของธุรกิจ</a>
-            <a href="#history" onClick={() => setMenuOpen(false)}>ความเป็นมา</a>
             <a href="#why" onClick={() => setMenuOpen(false)}>จุดเด่น</a>
             <a href="#fleet" onClick={() => setMenuOpen(false)}>ประเภทรถ</a>
             <a href="#partners" onClick={() => setMenuOpen(false)}>พาร์ทเนอร์</a>
@@ -189,9 +188,6 @@ export default function Home() {
         <div className="hero-visual clean-hero-visual">
           <div className="upload-hero-card hero-float-card">
             <div className="upload-glow" />
-            <div className="hero-orbit hero-orbit-one" />
-            <div className="hero-orbit hero-orbit-two" />
-            <div className="hero-ground-glow" />
             <div className="upload-card-top"><span>HERO IMAGE</span><b>อัปโหลดเองได้</b></div>
             <ImageBox large src="/truck1.png" alt="ภาพหลักรถบรรทุกสมัยนิยม ขนส่ง" />
           </div>
@@ -224,11 +220,12 @@ export default function Home() {
             <h3>SAMAINIYOM KHONSONG</h3>
             <p>เราให้บริการขนส่งหิน ทราย และวัสดุก่อสร้างครบวงจร โดยมีรถสิบล้อในระบบจำนวนมาก ทีมประสานงาน ระบบติดตามรถ และอู่ดูแลรถภายใน เพื่อให้ลูกค้าได้รับบริการที่ต่อเนื่อง ตรวจสอบได้ และพร้อมรองรับงานขนาดใหญ่</p>
           </div>
-          <div className="timeline">
+          <div className="timeline about-history-merged">
             <div className="timeline-item"><strong>1. รับรายละเอียดงาน</strong><span>ลูกค้าแจ้งต้นทาง ปลายทาง ประเภทวัสดุ และจำนวนเที่ยวที่ต้องการ</span></div>
             <div className="timeline-item"><strong>2. วางแผนรถ</strong><span>ทีมงานตรวจสอบรถพร้อมใช้งาน วางรอบรถ และประสานงานคนขับ</span></div>
             <div className="timeline-item"><strong>3. ติดตามการขนส่ง</strong><span>ติดตามรถด้วย GPS และดูแลการสื่อสารระหว่างงาน</span></div>
             <div className="timeline-item"><strong>4. ส่งงานถึงปลายทาง</strong><span>เน้นความตรงเวลา ความเรียบร้อย และลดปัญหาหน้างานสะดุด</span></div>
+            <div className="timeline-item history-inline"><strong>ความเป็นมา</strong><span>จากธุรกิจขนส่งหน้างานจริง สู่ระบบขนส่งที่มีรถ ทีมงาน GPS และอู่ซ่อมบำรุง รองรับงานต่อเนื่องได้อย่างเป็นระบบ</span></div>
           </div>
         </div>
       </section>
@@ -254,18 +251,6 @@ export default function Home() {
               <span>✓ ดูแลลูกค้าและคนขับ</span>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="history" className="section history-section motion-fade">
-        <div className="section-head">
-          <div><div className="kicker">HISTORY</div><h2>ความเป็นมา</h2></div>
-          <p className="section-desc">จากธุรกิจขนส่งหน้างานจริง สู่ระบบขนส่งที่มีรถ ทีมงาน GPS และอู่ซ่อมบำรุงรองรับงานอย่างต่อเนื่อง</p>
-        </div>
-        <div className="history-grid">
-          <article className="history-card"><b>จุดเริ่มต้น</b><span>เริ่มจากงานขนส่งหิน–ทรายที่ต้องอาศัยความตรงเวลาและความพร้อมของรถ</span></article>
-          <article className="history-card"><b>การเติบโต</b><span>พัฒนากำลังรถ ทีมงาน และการประสานงานให้รองรับงานโครงการและงานประจำได้มากขึ้น</span></article>
-          <article className="history-card"><b>ปัจจุบัน</b><span>ต่อยอดด้วยระบบ GPS การจัดงานผ่านข้อมูล และการดูแลรถด้วยอู่ซ่อมบำรุงภายใน</span></article>
         </div>
       </section>
 
