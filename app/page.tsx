@@ -281,7 +281,6 @@ export default function Home() {
         <div className="vehicle-type-grid">
           {vehicleTypes.map((item) => (
             <article className="vehicle-type-card vehicle-type-card-pro" key={item.title}>
-              <div className="vehicle-label">{item.label}</div>
               <ImageBox src={item.image} alt={item.title} />
               <div className="vehicle-content">
                 <h3>{item.title}</h3>
