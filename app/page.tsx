@@ -42,25 +42,25 @@ const services = [
 
 const vehicleTypes = [
   {
-    image: "/truck1.png",
+    image: "/truck2.png",
     label: "TRUCK 1",
     title: "รถตัวแม่",
     desc: "รถหลักสำหรับงานหนัก งานขนส่งหิน–ทราย และงานโครงการที่ต้องการความพร้อมสูง",
-    upload: "truck1.png",
-  },
-  {
-    image: "/truck2.png",
-    label: "TRUCK 2",
-    title: "รถตัวลูก",
-    desc: "รถสำหรับเสริมรอบงาน ช่วยให้งานต่อเนื่อง คุมเที่ยวได้ดี และรองรับงานประจำรายวัน",
     upload: "truck2.png",
   },
   {
     image: "/truck3.png",
+    label: "TRUCK 2",
+    title: "รถตัวลูก",
+    desc: "รถสำหรับเสริมรอบงาน ช่วยให้งานต่อเนื่อง คุมเที่ยวได้ดี และรองรับงานประจำรายวัน",
+    upload: "truck3.png",
+  },
+  {
+    image: "/truck4.png",
     label: "TRUCK 3",
     title: "รถงานโครงการ",
     desc: "รถสำหรับงานไซต์ งานก่อสร้าง และงานที่ต้องวางแผนรอบรถล่วงหน้าเป็นระบบ",
-    upload: "truck3.png",
+    upload: "truck4.png",
   },
 ];
 
@@ -91,13 +91,18 @@ const strengths = [
   ["ระบบ", "ทำงานเป็นข้อมูล", "ต่อยอดกับ GPS, LINE, Dashboard และการจัดการภายในได้"],
 ];
 
-function ImagePlaceholder({ title, upload, desc, large = false }: { title: string; upload: string; desc?: string; large?: boolean }) {
+function ImageBox({
+  src,
+  alt,
+  large = false,
+}: {
+  src: string;
+  alt: string;
+  large?: boolean;
+}) {
   return (
-    <div className={large ? "image-slot image-slot-large" : "image-slot"}>
-      <div className="image-slot-icon">＋</div>
-      <strong>{title}</strong>
-      <span>อัปโหลดไฟล์ <b>public/{upload}</b></span>
-      {desc ? <small>{desc}</small> : null}
+    <div className={large ? "image-slot image-slot-large image-live-wrap" : "image-slot image-live-wrap"}>
+      <img src={src} alt={alt} className="image-live" />
     </div>
   );
 }
@@ -182,12 +187,7 @@ export default function Home() {
           <div className="upload-hero-card">
             <div className="upload-glow" />
             <div className="upload-card-top"><span>HERO IMAGE</span><b>อัปโหลดเองได้</b></div>
-            <ImagePlaceholder
-              large
-              title="พื้นที่ภาพหลัก"
-              upload="truck1.png"
-              desc="แนะนำใช้ภาพรถตัวแม่หรือรถที่ดูสง่าที่สุดของบริษัท"
-            />
+            <ImageBox large src="/truck1.png" alt="ภาพหลักรถบรรทุกสมัยนิยม ขนส่ง" />
           </div>
         </div>
       </section>
@@ -233,10 +233,7 @@ export default function Home() {
           <p className="section-desc">พื้นที่สำหรับเล่าแนวคิด วิสัยทัศน์ และมาตรฐานการทำงานของผู้บริหารสมัยนิยม ขนส่ง</p>
         </div>
         <div className="owner-card">
-          <div className="owner-photo-slot">
-            <span>อัปโหลดรูปเจ้าของธุรกิจ</span>
-            <small>public/owner.png</small>
-          </div>
+          <div className="owner-photo-slot owner-photo-live"><img src="/owner.png" alt="คุณอาคม สมัยนิยม เจ้าของธุรกิจ" /></div>
           <div className="owner-content">
             <h3>ขับเคลื่อนธุรกิจด้วยระบบ ความรับผิดชอบ และความตรงเวลา</h3>
             <h4 className="owner-name">คุณอาคม สมัยนิยม</h4>
@@ -294,7 +291,7 @@ export default function Home() {
           {vehicleTypes.map((item) => (
             <article className="vehicle-type-card" key={item.title}>
               <div className="vehicle-label">{item.label}</div>
-              <ImagePlaceholder title={item.title} upload={item.upload} desc="อัปโหลดภาพรถประเภทนี้" />
+              <ImageBox src={item.image} alt={item.title} />
               <h3>{item.title}</h3>
               <p>{item.desc}</p>
             </article>
@@ -309,9 +306,7 @@ export default function Home() {
         <div className="partner-logo-grid">
           {partners.map((item) => (
             <article className="partner-logo-card" key={item.upload}>
-              <div className="partner-image-slot" style={{ backgroundImage: `url(${item.image})` }}>
-                <span>public/{item.upload}</span>
-              </div>
+              <div className="partner-image-slot partner-image-live" style={{ backgroundImage: `url(${item.image})` }} />
             </article>
           ))}
         </div>
@@ -325,9 +320,7 @@ export default function Home() {
 
         <div className="gallery-layout">
           <article className="gallery-feature-card">
-            <div className="gallery-feature-image" style={{ backgroundImage: `url(${galleryItems[0].image})` }}>
-              <span>public/{galleryItems[0].upload}</span>
-            </div>
+            <div className="gallery-feature-image gallery-image-live" style={{ backgroundImage: `url(${galleryItems[0].image})` }} />
             <div className="gallery-text">
               <strong>{galleryItems[0].title}</strong>
               <span>{galleryItems[0].desc}</span>
@@ -337,9 +330,7 @@ export default function Home() {
           <div className="gallery-small-grid">
             {galleryItems.slice(1).map((item) => (
               <article className="gallery-small-card" key={item.upload}>
-                <div className="gallery-small-image" style={{ backgroundImage: `url(${item.image})` }}>
-                  <span>public/{item.upload}</span>
-                </div>
+                <div className="gallery-small-image gallery-image-live" style={{ backgroundImage: `url(${item.image})` }} />
                 <div className="gallery-text">
                   <strong>{item.title}</strong>
                   <span>{item.desc}</span>
