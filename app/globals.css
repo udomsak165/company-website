@@ -3500,3 +3500,190 @@ textarea.input { min-height: 120px; resize: vertical; }
   .headlight-beam-right { right: 10%; }
 }
 
+
+/* =========================================================
+   HEADLIGHT PRECISE LOCK FINAL
+   ล็อคตำแหน่งไฟหน้าให้ต่ำลง ตรงไฟจริง + กระพริบเร็วขึ้น
+   จังหวะ: เปิด 0.28s / ปิด 0.22s / เปิด 0.28s / ดับ
+   ========================================================= */
+
+/* ตัด keyframe เดิมด้วยการ override animation ใหม่ */
+.hero-headlights {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 20 !important;
+  pointer-events: none !important;
+  opacity: 0;
+}
+
+/* ล็อคตำแหน่งแบบอิงกรอบรูปรถ: ต่ำลงจากตราไปตำแหน่งไฟหน้า */
+.headlight-core {
+  position: absolute !important;
+  width: 74px !important;
+  height: 26px !important;
+  top: 68.4% !important;
+  border-radius: 999px !important;
+  background:
+    radial-gradient(ellipse at center,
+      rgba(255,255,255,1) 0%,
+      rgba(235,250,255,0.98) 30%,
+      rgba(130,215,255,0.74) 48%,
+      rgba(30,144,255,0.34) 66%,
+      transparent 82%
+    ) !important;
+  filter:
+    blur(0.15px)
+    drop-shadow(0 0 10px rgba(255,255,255,1))
+    drop-shadow(0 0 22px rgba(180,235,255,0.88))
+    drop-shadow(0 0 34px rgba(30,144,255,0.54)) !important;
+  mix-blend-mode: screen !important;
+  opacity: 0;
+}
+
+/* ตำแหน่งซ้ายขวาให้ตรงชุดไฟ ไม่ใช่ตรารถ */
+.headlight-core-left {
+  left: 37.8% !important;
+  transform: translate(-50%, -50%) rotate(-1deg) !important;
+}
+
+.headlight-core-right {
+  left: 62.2% !important;
+  transform: translate(-50%, -50%) rotate(1deg) !important;
+}
+
+/* ลำแสงไฟสูง ล็อคแนวให้พุ่งออกจากโคมไฟ */
+.headlight-beam {
+  position: absolute !important;
+  top: 66.8% !important;
+  width: 22% !important;
+  height: 18% !important;
+  border-radius: 999px !important;
+  background:
+    radial-gradient(ellipse at center,
+      rgba(255,255,255,0.86) 0%,
+      rgba(210,242,255,0.52) 36%,
+      rgba(30,144,255,0.16) 62%,
+      transparent 82%
+    ) !important;
+  filter: blur(11px) !important;
+  mix-blend-mode: screen !important;
+  opacity: 0;
+}
+
+.headlight-beam-left {
+  left: 26.6% !important;
+  transform: translate(-50%, -50%) rotate(-2deg) !important;
+  transform-origin: center !important;
+}
+
+.headlight-beam-right {
+  right: 26.6% !important;
+  transform: translate(50%, -50%) rotate(2deg) !important;
+  transform-origin: center !important;
+}
+
+/* กระพริบเร็วขึ้น เล่นครั้งเดียว */
+.hero-headlights.headlight-play {
+  animation: preciseHeadlightContainer 0.92s linear both !important;
+}
+
+.hero-headlights.headlight-play .headlight-core {
+  animation: preciseHeadlightCore 0.92s linear both !important;
+}
+
+.hero-headlights.headlight-play .headlight-beam {
+  animation: preciseHeadlightBeam 0.92s linear both !important;
+}
+
+/* เปิด-ดับ-เปิด แบบเร็ว */
+@keyframes preciseHeadlightContainer {
+  0%, 35%, 58%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes preciseHeadlightCore {
+  0% { opacity: 0; }
+  6% { opacity: 1; }
+  30% { opacity: 1; }
+  36% { opacity: 0; }
+
+  55% { opacity: 0; }
+  62% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes preciseHeadlightBeam {
+  0% { opacity: 0; transform: scale(0.86); }
+  7% { opacity: 0.82; }
+  30% { opacity: 0.72; transform: scale(1.03); }
+  36% { opacity: 0; transform: scale(0.88); }
+
+  55% { opacity: 0; transform: scale(0.86); }
+  63% { opacity: 0.86; }
+  86% { opacity: 0.76; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(0.88); }
+}
+
+/* รักษาทิศซ้าย/ขวาระหว่าง animation */
+.hero-headlights.headlight-play .headlight-beam-left {
+  animation-name: preciseHeadlightBeamLeft !important;
+}
+
+.hero-headlights.headlight-play .headlight-beam-right {
+  animation-name: preciseHeadlightBeamRight !important;
+}
+
+@keyframes preciseHeadlightBeamLeft {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-2deg) scale(0.86); }
+  7% { opacity: 0.82; }
+  30% { opacity: 0.72; transform: translate(-50%, -50%) rotate(-2deg) scale(1.03); }
+  36% { opacity: 0; transform: translate(-50%, -50%) rotate(-2deg) scale(0.88); }
+  55% { opacity: 0; transform: translate(-50%, -50%) rotate(-2deg) scale(0.86); }
+  63% { opacity: 0.86; }
+  86% { opacity: 0.76; transform: translate(-50%, -50%) rotate(-2deg) scale(1.04); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-2deg) scale(0.88); }
+}
+
+@keyframes preciseHeadlightBeamRight {
+  0% { opacity: 0; transform: translate(50%, -50%) rotate(2deg) scale(0.86); }
+  7% { opacity: 0.82; }
+  30% { opacity: 0.72; transform: translate(50%, -50%) rotate(2deg) scale(1.03); }
+  36% { opacity: 0; transform: translate(50%, -50%) rotate(2deg) scale(0.88); }
+  55% { opacity: 0; transform: translate(50%, -50%) rotate(2deg) scale(0.86); }
+  63% { opacity: 0.86; }
+  86% { opacity: 0.76; transform: translate(50%, -50%) rotate(2deg) scale(1.04); }
+  100% { opacity: 0; transform: translate(50%, -50%) rotate(2deg) scale(0.88); }
+}
+
+/* มือถือ: ปรับตำแหน่งให้อยู่ไฟจริง */
+@media (max-width: 980px) {
+  .headlight-core {
+    width: 54px !important;
+    height: 20px !important;
+    top: 68.5% !important;
+  }
+
+  .headlight-core-left {
+    left: 37.6% !important;
+  }
+
+  .headlight-core-right {
+    left: 62.4% !important;
+  }
+
+  .headlight-beam {
+    top: 67% !important;
+    width: 25% !important;
+    height: 16% !important;
+  }
+
+  .headlight-beam-left {
+    left: 25.5% !important;
+  }
+
+  .headlight-beam-right {
+    right: 25.5% !important;
+  }
+}
+
