@@ -3029,3 +3029,53 @@ textarea.input { min-height: 120px; resize: vertical; }
   }
 }
 
+
+/* ===== FINAL FIX ===== */
+
+/* remove motion */
+*{
+ animation:none !important;
+}
+
+/* remove floating */
+.hero-orbit,
+.hero-orbit-one,
+.hero-orbit-two,
+.hero-ground-glow{
+ display:none !important;
+}
+
+/* hero clean */
+.upload-hero-card .image-live{
+ animation:none !important;
+ transform:none !important;
+ filter: drop-shadow(0 20px 24px rgba(0,0,0,0.15)) !important;
+}
+
+/* owner full */
+.owner-photo-live img{
+ object-fit:cover !important;
+ object-position:center top !important;
+}
+
+/* fix header section */
+.premium-fleet-head{
+ display:flex;
+ flex-wrap:wrap;
+ gap:20px;
+}
+
+.premium-fleet-head h2{
+ max-width:600px;
+ line-height:1.2;
+}
+
+.premium-fleet-head p{
+ max-width:520px;
+}
+
+/* reduce background */
+.premium-fleet::before{
+ height:120px !important;
+ opacity:0.4 !important;
+}
