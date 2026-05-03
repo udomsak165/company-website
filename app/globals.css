@@ -3877,3 +3877,170 @@ textarea.input { min-height: 120px; resize: vertical; }
   }
 }
 
+
+/* =========================================================
+   AMBER SIGNAL PRECISE IN-LAMP FINAL
+   ไฟส้มอยู่ "ในโคมไฟเดิม" เท่านั้น ไม่ลอยออกนอกไฟ
+   ========================================================= */
+
+/* ปิดไฟสีฟ้า/ไฟหน้าเก่าทั้งหมด */
+.hero-headlights,
+.headlight-core,
+.headlight-beam {
+  display: none !important;
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+/* กล่อง overlay */
+.hero-signals {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 20 !important;
+  pointer-events: none !important;
+  opacity: 0;
+}
+
+/*
+  ตำแหน่งไฟเลี้ยวจริงในรูป truck1:
+  - อยู่ขอบซ้าย/ขวาของหน้ารถ
+  - อยู่สูงกว่าตำแหน่งไฟหน้าเดิม
+  - ทำให้เล็กและอยู่ในทรงไฟส้มจริง
+*/
+.signal-core {
+  position: absolute !important;
+  width: 42px !important;
+  height: 26px !important;
+  top: 53.8% !important;
+  background:
+    linear-gradient(120deg,
+      rgba(255,225,130,0.96) 0%,
+      rgba(255,171,32,0.98) 42%,
+      rgba(232,101,0,0.88) 76%,
+      rgba(120,50,0,0.22) 100%
+    ) !important;
+  filter:
+    drop-shadow(0 0 4px rgba(255,190,60,0.80))
+    drop-shadow(0 0 9px rgba(255,125,0,0.42)) !important;
+  mix-blend-mode: screen !important;
+  opacity: 0;
+}
+
+/* ซ้าย: ล็อคให้อยู่ในกรอบไฟส้มเดิม */
+.signal-core-left {
+  left: 23.9% !important;
+  transform: translate(-50%, -50%) rotate(-10deg) skewX(-9deg) !important;
+  border-radius: 8px 15px 12px 8px !important;
+  clip-path: polygon(8% 20%, 98% 4%, 86% 92%, 0% 78%) !important;
+}
+
+/* ขวา: ล็อคให้อยู่ในกรอบไฟส้มเดิม */
+.signal-core-right {
+  left: 76.1% !important;
+  transform: translate(-50%, -50%) rotate(10deg) skewX(9deg) !important;
+  border-radius: 15px 8px 8px 12px !important;
+  clip-path: polygon(2% 4%, 92% 20%, 100% 78%, 14% 92%) !important;
+}
+
+/* glow ต้องอยู่ในโคม ไม่กระจายออกนอกเยอะ */
+.signal-glow {
+  position: absolute !important;
+  width: 56px !important;
+  height: 36px !important;
+  top: 53.8% !important;
+  background:
+    radial-gradient(ellipse at center,
+      rgba(255,213,92,0.50) 0%,
+      rgba(255,144,20,0.30) 38%,
+      rgba(255,100,0,0.08) 66%,
+      transparent 82%
+    ) !important;
+  filter: blur(5px) !important;
+  mix-blend-mode: screen !important;
+  opacity: 0;
+}
+
+.signal-glow-left {
+  left: 23.9% !important;
+  transform: translate(-50%, -50%) rotate(-10deg) !important;
+  clip-path: polygon(8% 20%, 98% 4%, 86% 92%, 0% 78%) !important;
+}
+
+.signal-glow-right {
+  left: 76.1% !important;
+  transform: translate(-50%, -50%) rotate(10deg) !important;
+  clip-path: polygon(2% 4%, 92% 20%, 100% 78%, 14% 92%) !important;
+}
+
+/* กระพริบเร็วขึ้น: เปิด/ปิด/เปิด แล้วดับ */
+.hero-signals.signal-play {
+  animation: signalBoxPrecise 0.66s linear both !important;
+}
+
+.hero-signals.signal-play .signal-core {
+  animation: amberLampCorePrecise 0.66s linear both !important;
+}
+
+.hero-signals.signal-play .signal-glow {
+  animation: amberLampGlowPrecise 0.66s linear both !important;
+}
+
+@keyframes signalBoxPrecise {
+  0%, 34%, 52%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes amberLampCorePrecise {
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  30% { opacity: 1; }
+  36% { opacity: 0; }
+  50% { opacity: 0; }
+  56% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes amberLampGlowPrecise {
+  0% { opacity: 0; }
+  5% { opacity: 0.68; }
+  30% { opacity: 0.58; }
+  36% { opacity: 0; }
+  50% { opacity: 0; }
+  57% { opacity: 0.72; }
+  86% { opacity: 0.60; }
+  100% { opacity: 0; }
+}
+
+/* กัน animation เดิมมา override */
+.hero-signals.signal-play .signal-glow-left,
+.hero-signals.signal-play .signal-glow-right {
+  animation-name: amberLampGlowPrecise !important;
+}
+
+/* มือถือปรับตามขนาดรูป */
+@media (max-width: 980px) {
+  .signal-core {
+    width: 34px !important;
+    height: 21px !important;
+    top: 54.1% !important;
+  }
+
+  .signal-core-left,
+  .signal-glow-left {
+    left: 23.8% !important;
+  }
+
+  .signal-core-right,
+  .signal-glow-right {
+    left: 76.2% !important;
+  }
+
+  .signal-glow {
+    width: 46px !important;
+    height: 30px !important;
+    top: 54.1% !important;
+    filter: blur(4px) !important;
+  }
+}
+
