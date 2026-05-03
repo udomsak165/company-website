@@ -2620,3 +2620,294 @@ textarea.input { min-height: 120px; resize: vertical; }
   }
 }
 
+
+/* =========================================================
+   MOTION COMPANY FINAL
+   1) เมนูบรรทัดเดียว
+   2) Owner เต็มกรอบ
+   3) Truck1 ลอย + background เบาๆ
+   4) Motion ระดับบริษัทใหญ่
+   ========================================================= */
+
+/* 1. เมนูให้อยู่บรรทัดเดียวใน desktop */
+@media (min-width: 981px) {
+  .nav-inner {
+    width: min(1320px, calc(100% - 32px)) !important;
+    min-height: 82px !important;
+    gap: 14px !important;
+  }
+
+  .logo-wrap {
+    flex: 0 0 auto !important;
+    min-width: 250px !important;
+  }
+
+  .nav-links {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    overflow: visible !important;
+  }
+
+  .nav-links a {
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    font-size: clamp(11px, 0.82vw, 13px) !important;
+    line-height: 1 !important;
+    padding: 10px 8px !important;
+  }
+
+  .nav-links a.nav-line-quote {
+    min-width: 148px !important;
+    justify-content: center !important;
+    padding: 11px 14px !important;
+  }
+}
+
+/* 2. รูป OWNER เต็มกรอบ ไม่เหลือขอบขาว */
+.owner-photo-slot,
+.owner-photo-live {
+  aspect-ratio: 1 / 1.25 !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  border: 0 !important;
+  box-shadow:
+    0 32px 82px rgba(25,25,112,0.16),
+    inset 0 0 0 1px rgba(65,105,225,0.16) !important;
+}
+
+.owner-photo-slot img,
+.owner-photo-live img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 30px !important;
+  transform: scale(1.01);
+}
+
+/* 3. Truck1 / Hero ให้ภาพลอยแบบเบาๆ */
+.hero-float-card,
+.upload-hero-card {
+  isolation: isolate !important;
+  position: relative !important;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255,255,255,0.95), transparent 26%),
+    radial-gradient(circle at 78% 26%, rgba(30,144,255,0.18), transparent 34%),
+    linear-gradient(145deg, #ffffff 0%, #eef5ff 54%, #dfeaff 100%) !important;
+  overflow: hidden !important;
+}
+
+.hero-orbit {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 1;
+  filter: blur(0.2px);
+}
+
+.hero-orbit-one {
+  width: 360px;
+  height: 360px;
+  top: -110px;
+  right: -110px;
+  border: 1px solid rgba(30,144,255,0.22);
+  background: radial-gradient(circle, rgba(30,144,255,0.12), transparent 66%);
+  animation: floatOrbit 8s ease-in-out infinite;
+}
+
+.hero-orbit-two {
+  width: 260px;
+  height: 260px;
+  left: -80px;
+  bottom: 30px;
+  border: 1px solid rgba(65,105,225,0.14);
+  background: radial-gradient(circle, rgba(65,105,225,0.10), transparent 68%);
+  animation: floatOrbitReverse 10s ease-in-out infinite;
+}
+
+.hero-ground-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  width: 68%;
+  height: 96px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(ellipse, rgba(25,25,112,0.22), rgba(30,144,255,0.10) 42%, transparent 72%);
+  filter: blur(18px);
+  z-index: 1;
+  animation: softPulse 4.6s ease-in-out infinite;
+}
+
+.upload-hero-card .image-live-wrap {
+  position: relative !important;
+  z-index: 3 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.upload-hero-card .image-live {
+  position: relative !important;
+  z-index: 3 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  filter:
+    drop-shadow(0 34px 36px rgba(25,25,112,0.24))
+    drop-shadow(0 12px 18px rgba(30,144,255,0.16)) !important;
+  transform: translateY(-4px);
+  animation: truckFloat 5.5s ease-in-out infinite;
+  background: transparent !important;
+}
+
+/* 4. Motion ระดับบริษัทใหญ่ */
+.motion-fade {
+  animation: sectionRise 0.82s cubic-bezier(.2,.8,.2,1) both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 24%;
+}
+
+.service-card-clean,
+.vehicle-type-card,
+.partner-logo-card,
+.gallery-feature-card,
+.gallery-small-card,
+.why-card,
+.timeline-item,
+.contact-card,
+.owner-card {
+  transition:
+    transform 0.32s cubic-bezier(.2,.8,.2,1),
+    box-shadow 0.32s cubic-bezier(.2,.8,.2,1),
+    border-color 0.32s cubic-bezier(.2,.8,.2,1) !important;
+}
+
+.service-card-clean:hover,
+.vehicle-type-card:hover,
+.partner-logo-card:hover,
+.gallery-feature-card:hover,
+.gallery-small-card:hover,
+.why-card:hover,
+.timeline-item:hover,
+.contact-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: 0 36px 90px rgba(25,25,112,0.16) !important;
+  border-color: rgba(30,144,255,0.34) !important;
+}
+
+.btn-primary,
+.nav-line-quote {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.nav-line-quote::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+  animation: buttonSweep 3.8s ease-in-out infinite;
+}
+
+.scroll-top {
+  animation: scrollFloat 2.6s ease-in-out infinite;
+}
+
+/* คงภาพรถในการ์ดให้พื้นขาว + ลอยนิดๆ */
+.vehicle-type-card .image-live-wrap {
+  background:
+    radial-gradient(circle at center, rgba(30,144,255,0.08), transparent 66%),
+    #ffffff !important;
+}
+
+.vehicle-type-card .image-live {
+  filter: drop-shadow(0 18px 18px rgba(25,25,112,0.16)) !important;
+  transition: transform 0.34s cubic-bezier(.2,.8,.2,1), filter 0.34s ease !important;
+}
+
+.vehicle-type-card:hover .image-live {
+  transform: translateY(-6px) scale(1.025);
+  filter: drop-shadow(0 28px 24px rgba(25,25,112,0.22)) !important;
+}
+
+/* Partner logos สมมาตรขึ้นอีก */
+.partner-image-slot,
+.partner-image-live {
+  background-size: 68% 68% !important;
+  background-color: #ffffff !important;
+}
+
+/* Keyframes */
+@keyframes truckFloat {
+  0%, 100% { transform: translateY(-4px) scale(1); }
+  50% { transform: translateY(-14px) scale(1.015); }
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(0.96); }
+  50% { opacity: 0.86; transform: translateX(-50%) scale(1.08); }
+}
+
+@keyframes floatOrbit {
+  0%, 100% { transform: translate(0,0) scale(1); opacity: 0.85; }
+  50% { transform: translate(-14px,18px) scale(1.06); opacity: 1; }
+}
+
+@keyframes floatOrbitReverse {
+  0%, 100% { transform: translate(0,0) scale(1); opacity: 0.75; }
+  50% { transform: translate(16px,-12px) scale(1.04); opacity: 0.96; }
+}
+
+@keyframes sectionRise {
+  from { opacity: 0; transform: translateY(36px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes buttonSweep {
+  0%, 55% { transform: translateX(-120%); }
+  75%, 100% { transform: translateX(120%); }
+}
+
+@keyframes scrollFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ลด motion สำหรับเครื่องที่ตั้งค่าไม่เอา animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mobile ป้องกันเมนูแตก */
+@media (max-width: 980px) {
+  .motion-fade {
+    animation: none !important;
+  }
+
+  .upload-hero-card .image-live {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hero-orbit-one {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero-orbit-two {
+    width: 210px;
+    height: 210px;
+  }
+}
+
