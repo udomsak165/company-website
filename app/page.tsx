@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 
 const services = [
   {
@@ -113,8 +113,6 @@ function ImageBox({
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
-  const heroLightRef = useRef<HTMLDivElement | null>(null);
-  const [headlightOn, setHeadlightOn] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -124,33 +122,6 @@ export default function Home() {
     handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const el = heroLightRef.current;
-    if (!el) return;
-
-    let headlightTriggered = false;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry.isIntersecting && !headlightTriggered) {
-          headlightTriggered = true;
-          setHeadlightOn(true);
-
-          window.setTimeout(() => {
-            setHeadlightOn(false);
-          }, 760);
-
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.45 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
   }, []);
 
   return (
@@ -214,16 +185,10 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-visual clean-hero-visual" ref={heroLightRef}>
+        <div className="hero-visual clean-hero-visual">
           <div className="upload-hero-card hero-float-card">
             <div className="upload-glow" />
             <div className="upload-card-top"><span>HERO IMAGE</span><b>อัปโหลดเองได้</b></div>
-            <div className={headlightOn ? "hero-signals signal-play" : "hero-signals"} aria-hidden="true">
-              <span className="signal-glow signal-glow-left"></span>
-              <span className="signal-glow signal-glow-right"></span>
-              <span className="signal-core signal-core-left"></span>
-              <span className="signal-core signal-core-right"></span>
-            </div>
             <ImageBox large src="/truck1.png" alt="ภาพหลักรถบรรทุกสมัยนิยม ขนส่ง" />
           </div>
         </div>
