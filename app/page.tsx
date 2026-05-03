@@ -141,7 +141,7 @@ export default function Home() {
 
           window.setTimeout(() => {
             setHeadlightOn(false);
-          }, 1100);
+          }, 850);
 
           observer.disconnect();
         }
@@ -218,11 +218,11 @@ export default function Home() {
           <div className="upload-hero-card hero-float-card">
             <div className="upload-glow" />
             <div className="upload-card-top"><span>HERO IMAGE</span><b>อัปโหลดเองได้</b></div>
-            <div className={headlightOn ? "hero-headlights headlight-play" : "hero-headlights"} aria-hidden="true">
-              <span className="headlight-beam headlight-beam-left"></span>
-              <span className="headlight-beam headlight-beam-right"></span>
-              <span className="headlight-core headlight-core-left"></span>
-              <span className="headlight-core headlight-core-right"></span>
+            <div className={headlightOn ? "hero-signals signal-play" : "hero-signals"} aria-hidden="true">
+              <span className="signal-glow signal-glow-left"></span>
+              <span className="signal-glow signal-glow-right"></span>
+              <span className="signal-core signal-core-left"></span>
+              <span className="signal-core signal-core-right"></span>
             </div>
             <ImageBox large src="/truck1.png" alt="ภาพหลักรถบรรทุกสมัยนิยม ขนส่ง" />
           </div>
