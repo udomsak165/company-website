@@ -109,7 +109,7 @@ export default function Home() {
             <a href="#gallery" onClick={() => setMenuOpen(false)}>แกลลอรี่</a>
             <a href="#contact" onClick={() => setMenuOpen(false)}>ติดต่อ</a>
             <a href="#driver" onClick={() => setMenuOpen(false)}>สมัครขับรถ</a>
-            <a href="https://line.me/ti/p/" className="nav-quote nav-line-quote" onClick={() => setMenuOpen(false)}><span className="line-logo-nav">LINE</span> ติดต่อกับแอดมิน</a>
+            <a href="https://lin.ee/9Sx5Dr9" className="nav-quote nav-line-quote" onClick={() => setMenuOpen(false)}><span className="line-logo-nav">LINE</span> ติดต่อกับแอดมิน</a>
           </div>
         </div>
       </nav>
