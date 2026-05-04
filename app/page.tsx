@@ -17,7 +17,7 @@ const vehicleTypes = [
 ];
 
 const galleryItems = [
-  { image: "/gallery1.png", title: "ภาพหลักของผลงาน", desc: "ใช้เป็นภาพยาวหลัก เช่น ขบวนรถ หน้างานใหญ่ หรือภาพที่อยากให้เด่นที่สุด", upload: "gallery1.png" },
+  { image: "/gallery1.png", title: "รถของเรา", desc: "แรงจริง วิ่งจริง จบจริง — งานหน้างานที่คุณมั่นใจได้", upload: "gallery1.png" },
   { image: "/gallery2.png", title: "ท่าทราย", desc: "เพิ่มภาพท่าทราย พื้นที่โหลด หรือบรรยากาศการจัดการวัสดุ", upload: "gallery2.png" },
   { image: "/gallery3.png", title: "อู่ซ่อมบำรุง", desc: "เพิ่มภาพอู่ ช่าง หรือการดูแลรถภายในบริษัท", upload: "gallery3.png" },
   { image: "/gallery4.png", title: "ทีมงาน / หน้างาน", desc: "เพิ่มภาพทีมงาน คนขับ หรือบรรยากาศการทำงานจริง", upload: "gallery4.png" },
@@ -135,7 +135,7 @@ export default function Home() {
         <div className="hero-visual clean-hero-visual">
           <div className="upload-hero-card hero-float-card">
             <div className="upload-glow" />
-            <div className="upload-card-top"><span>HERO IMAGE</span><b>อัปโหลดเองได้</b></div>
+            <div className="upload-card-top"><span>วิเคราห์ เเม่นยำ รอบคอบ</span><b>Hino</b></div>
             <ImageBox large src="/truck1.png" alt="ภาพหลักรถบรรทุกสมัยนิยม ขนส่ง" />
           </div>
         </div>
@@ -258,7 +258,7 @@ export default function Home() {
       <section id="gallery" className="section gallery-section motion-fade">
         <div className="section-head">
           <div><div className="kicker">GALLERY</div><h2>แกลลอรี่ผลงาน</h2></div>
-          <p className="section-desc">ภาพผลงานจริงจากการทำงาน เพื่อให้ลูกค้าเห็นความพร้อมของรถ ทีมงาน และหน้างานที่เราดูแล</p>
+          <p className="section-desc">ภาพการทำงาน เพื่อให้ลูกค้าเห็นความพร้อมของรถ ทีมงาน และหน้างานที่เราดูแล</p>
         </div>
 
         <div className="gallery-layout">
@@ -312,9 +312,9 @@ export default function Home() {
               <span className="contact-icon contact-icon-phone" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.6 3.1 3.5 5 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.3 1.3.4 2.6.6 4 .6.7 0 1.2.5 1.2 1.2v3.5c0 .7-.5 1.2-1.2 1.2C10.6 22 2 13.4 2 2.4 2 1.7 2.5 1.2 3.2 1.2h3.5c.7 0 1.2.5 1.2 1.2 0 1.4.2 2.7.6 4 .1.4 0 .9-.3 1.2l-1.6 3.2Z" /></svg>
               </span>
-              โทร: 080-000-0000
+              โทร: 089-836-3367
             </div>
-            <div className="contact-line contact-line-line"><span className="line-logo-mini">LINE</span> LINE OA: @samainiyom</div>
+            <div className="contact-line contact-line-line"><span className="line-logo-mini">LINE</span> LINE OA: @873ybkdk</div>
             <div className="contact-line contact-line-icon">
               <span className="contact-icon contact-icon-map" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z" /></svg>
@@ -325,7 +325,7 @@ export default function Home() {
               <span className="contact-icon contact-icon-office" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M4 21V3h10v4h6v14h-7v-4H9v4H4Zm3-3h2v-2H7v2Zm0-4h2v-2H7v2Zm0-4h2V8H7v2Zm0-4h2V4H7v2Zm4 8h2v-2h-2v2Zm0-4h2V8h-2v2Zm0-4h2V4h-2v2Zm4 12h2v-2h-2v2Zm0-4h2v-2h-2v2Zm0-4h2V8h-2v2Z" /></svg>
               </span>
-              สถานที่ตั้งบริษัท: ต.ทุ่งลูกนก อ.กำแพงแสน จ.นครปฐม
+              สถานที่ตั้งบริษัท: 79 ม.13 ต.ทุ่งลูกนก อ.กำแพงแสน จ.นครปฐม
             </div>
             <div className="contact-line contact-line-icon">
               <span className="contact-icon contact-icon-clock" aria-hidden="true">
@@ -334,7 +334,7 @@ export default function Home() {
               เวลาทำการ: ติดต่อประสานงานได้ทุกวัน
             </div>
             <div className="hero-actions contact-actions">
-              <a className="btn btn-primary" href="tel:0800000000">โทรเลย</a>
+              <a className="btn btn-primary" href="tel:0898363367">โทรเลย</a>
               <a className="btn btn-secondary btn-line" href="https://line.me/ti/p/"><span className="line-logo-mini">LINE</span> แอด LINE</a>
             </div>
           </div>
