@@ -18,9 +18,9 @@ const vehicleTypes = [
 
 const galleryItems = [
   { image: "/gallery1.png", title: "รถของเรา", desc: "แรงจริง วิ่งจริง จบจริง — งานหน้างานที่คุณมั่นใจได้", upload: "gallery1.png" },
-  { image: "/gallery2.png", title: "ท่าทราย", desc: "เพิ่มภาพท่าทราย พื้นที่โหลด หรือบรรยากาศการจัดการวัสดุ", upload: "gallery2.png" },
-  { image: "/gallery3.png", title: "อู่ซ่อมบำรุง", desc: "เพิ่มภาพอู่ ช่าง หรือการดูแลรถภายในบริษัท", upload: "gallery3.png" },
-  { image: "/gallery4.png", title: "ทีมงาน / หน้างาน", desc: "เพิ่มภาพทีมงาน คนขับ หรือบรรยากาศการทำงานจริง", upload: "gallery4.png" },
+  { image: "/gallery2.png", title: "ท่าทราย", desc: "ของมีจริง ส่งไว ไม่สะดุดงานลูกค้า พร้อมราคาที่แข่งขันได้", upload: "gallery2.png" },
+  { image: "/gallery3.png", title: "อู่ซ่อมบำรุง", desc: "ซ่อมไว วิเคราะห์ตรงจุด รถไม่จอดนาน งานไม่สะดุด", upload: "gallery3.png" },
+  { image: "/gallery4.png", title: "ทีมงาน / หน้างาน", desc: "มืออาชีพตัวจริง คุมงานอยู่ ส่งงานตรงเวลา ลูกค้าไม่ต้องตาม", upload: "gallery4.png" },
 ];
 
 const partners = [
@@ -258,7 +258,7 @@ export default function Home() {
       <section id="gallery" className="section gallery-section motion-fade">
         <div className="section-head">
           <div><div className="kicker">GALLERY</div><h2>แกลลอรี่ผลงาน</h2></div>
-          <p className="section-desc">ภาพการทำงาน เพื่อให้ลูกค้าเห็นความพร้อมของรถ ทีมงาน และหน้างานที่เราดูแล</p>
+          <p className="section-desc"></p>
         </div>
 
         <div className="gallery-layout">
