@@ -335,7 +335,14 @@ export default function Home() {
             </div>
             <div className="hero-actions contact-actions">
               <a className="btn btn-primary" href="tel:0898363367">โทรเลย</a>
-              <a className="btn btn-secondary btn-line" href="https://line.me/ti/p/"><span className="line-logo-mini">LINE</span> แอด LINE</a>
+              <a 
+  className="btn btn-secondary btn-line" 
+  href="https://lin.ee/9Sx5Dr9"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <span className="line-logo-mini">LINE</span> แอด LINE
+</a>
             </div>
           </div>
 
